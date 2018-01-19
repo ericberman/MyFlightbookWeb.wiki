@@ -5,7 +5,15 @@ This project implements the MyFlightbook web server.  This is where all the heav
 ## Setting up an instance of MyFlightbook
 The [Readme](https://github.com/ericberman/MyFlightbookWeb/blob/master/README.md) file (in the codebase) has instructions for how to set up an instance of the MyFlightbook server.
 
-## Interacting with MyFlightbook via oAuth 2.0
+## Web Service Functions (Mobile apps only)
+MyFlightbook offers a wide variety of web services, exposed by [SOAP](https://en.wikipedia.org/wiki/SOAP).  (Yeah, remember my rule - no laughing).  This is used primarily by the mobile apps; if you have a website and would like to integrate with MyFlightbook, I would strongly prefer that you use oAuth (described below).
+
+Here’s the flow for using the SOAP web service (see http://myflightbook.com/logbook/public/webservice.asmx):
+1. Your app needs an app token that identifies your app.  [Contact me](https://myflightbook.com/logbook/Public/ContactMe.aspx?subj=AppToken%20Account%20Request) for an app token.
+2. The app collects the user’s email/password and calls AuthTokenForUser, or collects their information and calls CreateUser.  An authtoken is returned; keep this secure and safe.  Ideally, you do NOT store the email/password
+3. You can then use the authtoken directly to make calls.
+
+## Interacting with MyFlightbook via [oAuth 2.0](https://oauth.net/2/)
 MyFlightbook supports oAuth 2.0.  If you have a website and wish to integrate with MyFlightbook, [let me know](https://myflightbook.com/logbook/Public/ContactMe.aspx?subj=oAuth%20Account%20Request) and I will create an oAuth account for you.  I will need from you a name for your app and a website that you will use.
 
 The flow for oAuth is described below when MyFlightbook is the oAuth server.  You can see it in action (with MyFlightbook as the client) if you go to MyFlightbook's website and go to Profile->Preferences and authorize either a social network or cloud storage provider like Dropbox.
@@ -18,5 +26,40 @@ The flow for oAuth is described below when MyFlightbook is the oAuth server.  Yo
 7. If the user says “yes”, then they are redirected back to the calling website, along with an authorization token in the URL.  This token is what says “[Username] has given permission for [App name] to access [User]'s account on MyFlightbook”, but it doesn’t quite yet let you make those calls.  After all, since it’s passed in the URL, it can be seen and thus isn't secret.  This token has a time limit on it.
 8. The website now takes that authorization token and makes a server-to-server call to MyFlightbook, passing its App ID AND it’s App Secret AND the authorization token from step 7.  The App ID + secret prove to MyFlightbook that you really are the app you claim to be, and the authorization token proves that the user gave permission to your app.  MyFlightbook then returns an actual access token, which can be used to make calls to the web service.  This, obviously, needs to be safely and securely stored.
 9. The access token may be time limited (depends on the oAuth server), in which case steps 1-8 need to be periodically repeated. 
-10. You can now hit the functional endpoints on MyFlightbook, passing the access token from step 8.  Some can be GET, most would need to be POST; you’d JSON-encode the relevant parameters.  
+10. You can now hit the functional endpoints on MyFlightbook, passing the access token from step 8.  Some can be GET, most would need to be POST; you’d JSON-encode the relevant parameters and the results come back in JSON format.
 
+There is a a [web page](https://myflightbook.com/logbook/Playpen/oAuthClientTest.aspx) on the site that goes through all of the above to verify the oAuth process.
+
+NOTE: at the moment, only a few of the web service functions are available via oAuth.  However, since these are all implemented in the SOAP service, it is trivial to expose them via oAuth as needed.
+
+## Available web service functions:
+
+These are the functions available via webservice.  If you are using oAuth, these are accessed via GET or POST using JSON encoded values to send/receive data; if using SOAP, this is all XML.
+
+### Aircraft
+ * C - **AddAircraftForUser **– adds an aircraft to the user’s account
+ * R - **AircraftForUser **– returns a list of the aircraft that the user has in their account
+ * R – **MakesAndModels **– returns a list of the models of aircraft in the system (necessary in order to create an aircraft)
+ * U - **UpdateMaintenanceForAircraftWithFlagsAndNotes **– updates an aircraft (you can’t modify the aircraft per se from the app, you can only update maintenance, modify flags, or add/update notes.
+ * D - **DeleteAircraftForUser **– removes an aircraft from the user’s account
+### Flights
+ * C/U – **CommitFlightWithOptions **– adds or updates a flight (the FlightID determines if it’s an add or update operation.  FlightID < 0 = new.)
+ * R – **FlightsWithQueryAndOffset **– retrieves a specified number of flights, offset by a given offset.  E.g., “give me 30 flights starting at position 61”.  This lets you do things like infinite scroll
+ * R – **FlightPathForFlight**, **FlightPathForFlightGPX **– returns the path of the flight (if present)
+ * R – **PropertiesForFlight **– returns the additional flight properties associated with a flight (not present by default in FlightsWithQueryAndOffset)
+ * R – **AvailablePropertyTypesForUser **– returns the set of possible property types for this user; denotes which ones have been previously used by the user, and previous values for text values (e.g., student name) as well. 
+ * D – **DeleteLogbookEntry **– Deletes a flight
+ * D – **DeletePropertiesForFlight **– doesn’t delete the flight, but removes one or more properties from it.
+### Currency
+ * R – **GetCurrencyForUser **– Returns the user’s currency
+### Totals
+ * R –**TotalsForUserWithQuery **– returns totals for the user.  You can pass a query indicating which flights to include.
+### Visited Airports
+ * R – **VisitedAirports **Returns a list of airports that the user has recorded in their flights.
+### Images (flight or aircraft):
+ * C – Not done through the web service; these are done at http://myflightbook.com/logbook/public/uploadpicture.aspx (or UploadAirplanePicture.aspx)
+ * R – Not done through the web service; references to the images are include in the flights or aircraft themselves
+ * U – **UpdateImageAnnotation **– updates the comment for an image.
+ * D – **DeleteImage **– deletes an image for a flight or aircraft.  (Adding images is actually done outside of the web service)
+
+There are others, but they are either deprecated or used internally.
