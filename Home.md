@@ -37,29 +37,29 @@ NOTE: at the moment, only a few of the web service functions are available via o
 These are the functions available via webservice.  If you are using oAuth, these are accessed via GET or POST using JSON encoded values to send/receive data; if using SOAP, this is all XML.
 
 ### Aircraft
- * C - **AddAircraftForUser **– adds an aircraft to the user’s account
- * R - **AircraftForUser **– returns a list of the aircraft that the user has in their account
- * R – **MakesAndModels **– returns a list of the models of aircraft in the system (necessary in order to create an aircraft)
- * U - **UpdateMaintenanceForAircraftWithFlagsAndNotes **– updates an aircraft (you can’t modify the aircraft per se from the app, you can only update maintenance, modify flags, or add/update notes.
- * D - **DeleteAircraftForUser **– removes an aircraft from the user’s account
+ * C - **AddAircraftForUser** – adds an aircraft to the user’s account
+ * R - **AircraftForUser** – returns a list of the aircraft that the user has in their account
+ * R – **MakesAndModels** – returns a list of the models of aircraft in the system (necessary in order to create an aircraft)
+ * U - **UpdateMaintenanceForAircraftWithFlagsAndNotes** – updates an aircraft (you can’t modify the aircraft per se from the app, you can only update maintenance, modify flags, or add/update notes.
+ * D - **DeleteAircraftForUser** – removes an aircraft from the user’s account
 ### Flights
- * C/U – **CommitFlightWithOptions **– adds or updates a flight (the FlightID determines if it’s an add or update operation.  FlightID < 0 = new.)
- * R – **FlightsWithQueryAndOffset **– retrieves a specified number of flights, offset by a given offset.  E.g., “give me 30 flights starting at position 61”.  This lets you do things like infinite scroll
- * R – **FlightPathForFlight**, **FlightPathForFlightGPX **– returns the path of the flight (if present)
- * R – **PropertiesForFlight **– returns the additional flight properties associated with a flight (not present by default in FlightsWithQueryAndOffset)
- * R – **AvailablePropertyTypesForUser **– returns the set of possible property types for this user; denotes which ones have been previously used by the user, and previous values for text values (e.g., student name) as well. 
- * D – **DeleteLogbookEntry **– Deletes a flight
- * D – **DeletePropertiesForFlight **– doesn’t delete the flight, but removes one or more properties from it.
+ * C/U – **CommitFlightWithOptions** – adds or updates a flight (the FlightID determines if it’s an add or update operation.  FlightID < 0 = new.)
+ * R – **FlightsWithQueryAndOffset** – retrieves a specified number of flights, offset by a given offset.  E.g., “give me 30 flights starting at position 61”.  This lets you do things like infinite scroll
+ * R – **FlightPathForFlight**, **FlightPathForFlightGPX** – returns the path of the flight (if present)
+ * R – **PropertiesForFlight** – returns the additional flight properties associated with a flight (not present by default in **FlightsWithQueryAndOffset**)
+ * R – **AvailablePropertyTypesForUser** – returns the set of possible property types for this user; denotes which ones have been previously used by the user, and previous values for text values (e.g., student name) as well. 
+ * D – **DeleteLogbookEntry** – Deletes a flight
+ * D – **DeletePropertiesForFlight** – doesn’t delete the flight, but removes one or more properties from it.
 ### Currency
- * R – **GetCurrencyForUser **– Returns the user’s currency
+ * R – **GetCurrencyForUser** – Returns the user’s currency
 ### Totals
- * R –**TotalsForUserWithQuery **– returns totals for the user.  You can pass a query indicating which flights to include.
+ * R –**TotalsForUserWithQuery** – returns totals for the user.  You can pass a query indicating which flights to include.
 ### Visited Airports
- * R – **VisitedAirports **Returns a list of airports that the user has recorded in their flights.
+ * R – **VisitedAirports** - Returns a list of airports that the user has recorded in their flights.
 ### Images (flight or aircraft):
  * C – Not done through the web service; these are done at http://myflightbook.com/logbook/public/uploadpicture.aspx (or UploadAirplanePicture.aspx)
  * R – Not done through the web service; references to the images are include in the flights or aircraft themselves
- * U – **UpdateImageAnnotation **– updates the comment for an image.
- * D – **DeleteImage **– deletes an image for a flight or aircraft.  (Adding images is actually done outside of the web service)
+ * U – **UpdateImageAnnotation** – updates the comment for an image.
+ * D – **DeleteImage** – deletes an image for a flight or aircraft.
 
 There are others, but they are either deprecated or used internally.
