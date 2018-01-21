@@ -8,12 +8,10 @@ The [Readme](https://github.com/ericberman/MyFlightbookWeb/blob/master/README.md
 ## Web Service Functions (Mobile apps only)
 MyFlightbook offers a wide variety of web services, exposed by [SOAP](https://en.wikipedia.org/wiki/SOAP).  (Yeah, remember my rule - no laughing).  This is used primarily by the mobile apps; if you have a website and would like to integrate with MyFlightbook, I would strongly prefer that you use oAuth (described below).
 
-Here’s the flow for using the SOAP web service (see http://myflightbook.com/logbook/public/webservice.asmx):
+Here’s the flow for using the SOAP web service:
 1. Your app needs an app token that identifies your app.  [Contact me](https://myflightbook.com/logbook/Public/ContactMe.aspx?subj=AppToken%20Account%20Request) for an app token.
 2. The app collects the user’s email/password and calls AuthTokenForUser, or collects their information and calls CreateUser.  An authtoken is returned; keep this secure and safe.  Ideally, you do NOT store the email/password
 3. You can then use the authtoken directly to make calls.
-
-The full description of supported calls is [here](http://myflightbook.com/logbook/public/webservice.asmx?wsdl); note that only the calls described below are supported (the remainder are deprecated and may disappear over time).
 
 ## Interacting with MyFlightbook via [oAuth 2.0](https://oauth.net/2/)
 MyFlightbook supports oAuth 2.0.  If you have a website and wish to integrate with MyFlightbook, [let me know](https://myflightbook.com/logbook/Public/ContactMe.aspx?subj=oAuth%20Account%20Request) and I will create an oAuth account for you.  I will need from you a name for your app and a website that you will use.
@@ -40,7 +38,9 @@ NOTE: at the moment, only a few of the web service functions are available via o
 
 ## Available web service functions:
 
-These are the functions available via webservice.  If you are using oAuth, these are accessed via GET or POST using JSON encoded values to send/receive data; if using SOAP, this is all XML.
+The list of calls is described [here](http://myflightbook.com/logbook/public/webservice.asmx), and the detailed description (WSDL, or "Web Service Description Language") of supported calls is [here](http://myflightbook.com/logbook/public/webservice.asmx?wsdl); note that only the calls described below are supported (the remainder are deprecated and may disappear over time).
+
+If you are using oAuth, these are accessed via GET or POST using JSON encoded values to send/receive data; if using SOAP, this is all XML.
 
 ### Aircraft
  * C - **AddAircraftForUser** – adds an aircraft to the user’s account
