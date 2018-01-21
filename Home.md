@@ -28,7 +28,7 @@ The flow for oAuth is described below when MyFlightbook is the oAuth server.  Yo
 9. The access token may be time limited (depends on the oAuth server), in which case steps 1-8 need to be periodically repeated. 
 10. You can now hit the functional endpoints on MyFlightbook, passing the access token from step 8.  Some can be GET, most would need to be POST; you’d JSON-encode the relevant parameters and the results come back in JSON format.
 
-The URL for the actual calls is https://myflightbook.com/logbook/public/oAuthToken.aspx/{methodname}?access_token={token}&..., where "methodname" is the method being called (below) and {token} is the URL-encoded access token returned in step 8 above.  I currently also support "json=1" as an additional URL parameter if you want the results in JSON format; otherwise, you will get XML. You can POST or GET, but due to URL length limitations, Posting is generally preferred. 
+The URL for the actual calls is https://myflightbook.com/logbook/public/oAuthToken.aspx/{methodname}?access_token={token}&..., where "methodname" is the method being called (below) and {token} is the URL-encoded access token returned in step 8 above.  I currently also support "json=1" as an additional URL parameter if you want the results in JSON format; otherwise, you will get XML. You can POST or GET, but due to URL length limitations, Posting is generally preferred.
 
 **Note**: JSON results sometimes include more data than XML due to the way the Newtonsoft engine serializes objects.  However, if the field is NOT present in the [WSDL](https://myflightbook.com/logbook/public/webservice.asmx?wsdl), then it is NOT supported and may disappear at any time.
 
@@ -40,30 +40,32 @@ The list of calls is described [here](http://myflightbook.com/logbook/public/web
 
 If you are using oAuth, these are accessed via GET or POST using JSON encoded values to send/receive data; if using SOAP, this is all XML.
 
+Also, if you are using oAuth, each call requires an oAuth "scope" to be granted in order to use it. The SOAP API does not use scopes; as a result, all calls are available via SOAP.
+
 ### Aircraft
- * C - **AddAircraftForUser** – adds an aircraft to the user’s account
- * R - **AircraftForUser** – returns a list of the aircraft that the user has in their account
- * R – **MakesAndModels** – returns a list of the models of aircraft in the system (necessary in order to create an aircraft)
- * U - **UpdateMaintenanceForAircraftWithFlagsAndNotes** – updates an aircraft (you can’t modify the aircraft per se from the app, you can only update maintenance, modify flags, or add/update notes.
- * D - **DeleteAircraftForUser** – removes an aircraft from the user’s account
+ * C - **AddAircraftForUser** (Scope: addaircraft) – adds an aircraft to the user’s account
+ * R - **AircraftForUser** – (Scope: readaircraft) returns a list of the aircraft that the user has in their account
+ * R – **MakesAndModels** – (Scope: readaircraft) returns a list of the models of aircraft in the system (necessary in order to create an aircraft)
+ * U - **UpdateMaintenanceForAircraftWithFlagsAndNotes** – (Scope: addaircraft) updates an aircraft (you can’t modify the aircraft per se from the app, you can only update maintenance, modify flags, or add/update notes.
+ * D - **DeleteAircraftForUser** – (Scope: addaircraft) removes an aircraft from the user’s account
 ### Flights
- * C/U – **CommitFlightWithOptions** – adds or updates a flight (the FlightID determines if it’s an add or update operation.  FlightID < 0 = new.)
- * R – **FlightsWithQueryAndOffset** – retrieves a specified number of flights, offset by a given offset.  E.g., “give me 30 flights starting at position 61”.  This lets you do things like infinite scroll
- * R – **FlightPathForFlight**, **FlightPathForFlightGPX** – returns the path of the flight (if present)
- * R – **PropertiesForFlight** – returns the additional flight properties associated with a flight (not present by default in **FlightsWithQueryAndOffset**)
- * R – **AvailablePropertyTypesForUser** – returns the set of possible property types for this user; denotes which ones have been previously used by the user, and previous values for text values (e.g., student name) as well. 
- * D – **DeleteLogbookEntry** – Deletes a flight
- * D – **DeletePropertiesForFlight** – doesn’t delete the flight, but removes one or more properties from it.
+ * C/U – **CommitFlightWithOptions** – (Scope: addflight) adds or updates a flight (the FlightID determines if it’s an add or update operation.  FlightID < 0 = new.)
+ * R – **FlightsWithQueryAndOffset** –  (Scope: readflight) retrieves a specified number of flights, offset by a given offset.  E.g., “give me 30 flights starting at position 61”.  This lets you do things like infinite scroll
+ * R – **FlightPathForFlight**, **FlightPathForFlightGPX** – (Scope: readflight) returns the path of the flight (if present)
+ * R – **PropertiesForFlight** – (Scope: readflight) returns the additional flight properties associated with a flight (not present by default in **FlightsWithQueryAndOffset**)
+ * R – **AvailablePropertyTypesForUser** – (Scope: readflight) returns the set of possible property types for this user; denotes which ones have been previously used by the user, and previous values for text values (e.g., student name) as well. 
+ * D – **DeleteLogbookEntry** – (Scope: addflight) Deletes a flight
+ * D – **DeletePropertiesForFlight** – (Scope: addflight)  doesn’t delete the flight, but removes one or more properties from it.
 ### Currency
- * R – **GetCurrencyForUser** – Returns the user’s currency
+ * R – **GetCurrencyForUser** – (Scope: currency) Returns the user’s currency
 ### Totals
- * R –**TotalsForUserWithQuery** – returns totals for the user.  You can pass a query indicating which flights to include.
+ * R –**TotalsForUserWithQuery** – (Scope: totals) returns totals for the user.  You can pass a query indicating which flights to include.
 ### Visited Airports
- * R – **VisitedAirports** - Returns a list of airports that the user has recorded in their flights.
+ * R – **VisitedAirports** - (Scope: visited) Returns a list of airports that the user has recorded in their flights.
 ### Images (flight or aircraft):
  * C – Not done through the web service; these are done at http://myflightbook.com/logbook/public/uploadpicture.aspx (or UploadAirplanePicture.aspx)
  * R – Not done through the web service; references to the images are include in the flights or aircraft themselves
- * U – **UpdateImageAnnotation** – updates the comment for an image.
- * D – **DeleteImage** – deletes an image for a flight or aircraft.
+ * U – **UpdateImageAnnotation** – (Scope: images) updates the comment for an image.
+ * D – **DeleteImage** – (Scope: images) deletes an image for a flight or aircraft.
 
-There are others, but they are either deprecated or used internally.
+There are others, but they are either deprecated or used internally; **DO NOT RELY ON THEM**.
