@@ -11,7 +11,7 @@ MyFlightbook offers a wide variety of web services, exposed by [SOAP](https://en
 Here’s the flow for using the SOAP web service:
 1. Your app needs an app token that identifies your app.  [Contact me](https://myflightbook.com/logbook/Public/ContactMe.aspx?subj=AppToken%20Account%20Request) for an app token.
 2. The app collects the user’s email/password and calls AuthTokenForUser, or collects their information and calls CreateUser.  An authtoken is returned; keep this secure and safe.  Ideally, you do NOT store the email/password
-3. You can then use the authtoken directly to make calls.
+3. You can then use the authtoken directly to make calls (described below).
 
 ## Interacting with MyFlightbook via [oAuth 2.0](https://oauth.net/2/)
 MyFlightbook supports oAuth 2.0.  If you have a website and wish to integrate with MyFlightbook, [let me know](https://myflightbook.com/logbook/Public/ContactMe.aspx?subj=oAuth%20Account%20Request) and I will create an oAuth account for you.  I will need from you a name for your app and a website that you will use.
@@ -33,8 +33,6 @@ The URL for the actual calls is https://myflightbook.com/logbook/public/oAuthTok
 **Note**: JSON results sometimes include more data than XML due to the way the Newtonsoft engine serializes objects.  However, if the field is NOT present in the [WSDL](https://myflightbook.com/logbook/public/webservice.asmx?wsdl), then it is NOT supported and may disappear at any time.
 
 There is a a [web page](https://myflightbook.com/logbook/Playpen/oAuthClientTest.aspx) on the site that goes through all of the above to verify the oAuth process and includes user interface to make many of the calls described below.
-
-NOTE: at the moment, only a few of the web service functions are available via oAuth.  However, since these are all implemented in the SOAP service, it is trivial to expose them via oAuth as needed.
 
 ## Available web service functions:
 
