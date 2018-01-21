@@ -13,6 +13,8 @@ Here’s the flow for using the SOAP web service (see http://myflightbook.com/lo
 2. The app collects the user’s email/password and calls AuthTokenForUser, or collects their information and calls CreateUser.  An authtoken is returned; keep this secure and safe.  Ideally, you do NOT store the email/password
 3. You can then use the authtoken directly to make calls.
 
+The full description of supported calls is [here](http://myflightbook.com/logbook/public/webservice.asmx?wsdl); note that only the calls described below are supported (the remainder are deprecated and may disappear over time).
+
 ## Interacting with MyFlightbook via [oAuth 2.0](https://oauth.net/2/)
 MyFlightbook supports oAuth 2.0.  If you have a website and wish to integrate with MyFlightbook, [let me know](https://myflightbook.com/logbook/Public/ContactMe.aspx?subj=oAuth%20Account%20Request) and I will create an oAuth account for you.  I will need from you a name for your app and a website that you will use.
 
@@ -28,7 +30,11 @@ The flow for oAuth is described below when MyFlightbook is the oAuth server.  Yo
 9. The access token may be time limited (depends on the oAuth server), in which case steps 1-8 need to be periodically repeated. 
 10. You can now hit the functional endpoints on MyFlightbook, passing the access token from step 8.  Some can be GET, most would need to be POST; you’d JSON-encode the relevant parameters and the results come back in JSON format.
 
-There is a a [web page](https://myflightbook.com/logbook/Playpen/oAuthClientTest.aspx) on the site that goes through all of the above to verify the oAuth process.
+The URL for the actual calls is https://myflightbook.com/logbook/public/oAuthToken.aspx/{methodname}?access_token={token}&..., where "methodname" is the method being called (below) and {token} is the URL-encoded access token returned in step 8 above.  I currently also support "json=1" as an additional URL parameter if you want the results in JSON format; otherwise, you will get XML. You can POST or GET, but due to URL length limitations, Posting is generally preferred. 
+
+**Note**: JSON results sometimes include more data than XML due to the way the Newtonsoft engine serializes objects.  However, if the field is NOT present in the [WSDL](https://myflightbook.com/logbook/public/webservice.asmx?wsdl), then it is NOT supported and may disappear at any time.
+
+There is a a [web page](https://myflightbook.com/logbook/Playpen/oAuthClientTest.aspx) on the site that goes through all of the above to verify the oAuth process and includes user interface to make many of the calls described below.
 
 NOTE: at the moment, only a few of the web service functions are available via oAuth.  However, since these are all implemented in the SOAP service, it is trivial to expose them via oAuth as needed.
 
