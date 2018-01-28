@@ -14,7 +14,7 @@ Here’s the flow for using the SOAP web service:
 3. You can then use the authtoken directly to make calls (described below).
 
 ## Interacting with MyFlightbook via [oAuth 2.0](https://oauth.net/2/)
-MyFlightbook supports oAuth 2.0.  If you have a website and wish to integrate with MyFlightbook, [let me know](https://myflightbook.com/logbook/Public/ContactMe.aspx?subj=oAuth%20Account%20Request) and I will create an oAuth account for you.  I will need from you a name for your app and a website that you will use.
+MyFlightbook supports oAuth 2.0.  If you have a website and wish to integrate with MyFlightbook, you can [create your own credentials](https://myflightbook.com/logbook/Public/Developer.aspx).
 
 The flow for oAuth is described below when MyFlightbook is the oAuth server.  You can see it in action (with MyFlightbook as the client) if you go to MyFlightbook's website and go to Profile->Preferences and authorize either a social network or cloud storage provider like Dropbox.
 1. When your app is set up with oAuth, it is given an app ID and an app secret.
