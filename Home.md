@@ -63,7 +63,14 @@ Also, if you are using oAuth, each call requires an oAuth "scope" to be granted 
 ### Visited Airports
  * R – **VisitedAirports** - (Scope: visited) Returns a list of airports that the user has recorded in their flights.
 ### Images (flight or aircraft):
- * C – Not done through the web service; these are done at http://myflightbook.com/logbook/public/uploadpicture.aspx (or UploadAirplanePicture.aspx)
+ * C – Not done through the web service; these are done at http://myflightbook.com/logbook/public/uploadpicture.aspx for flight images or UploadAirplanePicture.aspx for aircraft images.  These are POSTs to the respective page and must be secure.  They must include the following form parameters:
+    * "txtAuthToken" - the authtoken (oAuth or webservice) authorizing the upload
+    * "imgPicture" - the bytes of the image.  MUST include the MIME content-type
+    * "txtComment" - the comment for the image (optional)
+    * "txtLat"/"txtLon" - the latitude/longitude (flights only, optional, using US formatting)
+    * "idFlight" - the id of the flight (if a flight image); must be owned by the user authorized by the authtoken
+    * "txtAircraft" - the id of the aircraft (if an aircraft image); must be in the list of aircraft for the user.
+
  * R – Not done through the web service; references to the images are include in the flights or aircraft themselves
  * U – **UpdateImageAnnotation** – (Scope: images) updates the comment for an image.
  * D – **DeleteImage** – (Scope: images) deletes an image for a flight or aircraft.
