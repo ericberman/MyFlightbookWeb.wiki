@@ -31,7 +31,7 @@ So, for example, to determine if a flight was high performance, you need to look
 Most aircraft in the system are real flying machines, but the associated AircraftInstanceType describes whether a given aircraft is a flying machine or one of several kinds of training devices.
 
 Each aircraft has a tail number, which generally begins with a prefix from the CountryCodes table.  This is mostly used as an aid to help people enter full (and ideally globally unique) tail numbers, but it is possible to create an arbitrary tail number (e.g., military aircraft are often simply numeric).  There are two pseudo-prefixes in the system as well: 
-* # followed by a 6-digit numerical representation of a model ID represents an anonymous aircraft of that model. E.g., "#000409" is an anonymous Boeing 747-400 (modelID = 409).
+* &#35; followed by a 6-digit numerical representation of a model ID represents an anonymous aircraft of that model. E.g., "#000409" is an anonymous Boeing 747-400 (modelID = 409).
 * SIM is reserved for training devices; this works both because it is a good mnemonic and because it doesn't conflict with actual country codes.
 
 Note that while the user interacts with aircraft by tail number, these are NOT unique - two or more aircraft can share a given tail number, for example if a registration is reassigned from one aircraft to another. The aircraft's ID is its unique identifier.  
