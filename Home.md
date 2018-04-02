@@ -42,6 +42,8 @@ If you are using oAuth, these are accessed via GET or POST using JSON encoded va
 
 Also, if you are using oAuth, each call requires an oAuth "scope" to be granted in order to use it. The SOAP API does not use scopes; as a result, all calls are available via SOAP.
 
+In the summary below, I denote each call by the common CRUD acronym role - Create, Read, Update, Deleete.
+
 ### Aircraft
  * C - **AddAircraftForUser** (Scope: addaircraft) – adds an aircraft to the user’s account
  * R - **AircraftForUser** – (Scope: readaircraft) returns a list of the aircraft that the user has in their account
@@ -74,5 +76,11 @@ Also, if you are using oAuth, each call requires an oAuth "scope" to be granted 
  * R – Not done through the web service; references to the images are include in the flights or aircraft themselves
  * U – **UpdateImageAnnotation** – (Scope: images) updates the comment for an image.
  * D – **DeleteImage** – (Scope: images) deletes an image for a flight or aircraft.
+
+### Named Queries
+ * C/U - AddNamedQueryForUser (Scope: namedqueries) - Adds or updates a query for the specified user with a given name.
+ * R - GetNamedQueriesForUser (Scope: namedqueries) - Retrieves the stored queries for the specified user
+ * D - DeleteNamedQueryForUser (Scope: namedqueries) - Deletes the query for the specified users
+
 
 There are others, but they are either deprecated or used internally; **DO NOT RELY ON THEM**.
