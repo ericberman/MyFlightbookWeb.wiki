@@ -78,9 +78,9 @@ In the summary below, I denote each call by the common CRUD acronym role - Creat
  * D – **DeleteImage** – (Scope: images) deletes an image for a flight or aircraft.
 
 ### Named Queries
- * C/U - AddNamedQueryForUser (Scope: namedqueries) - Adds or updates a query for the specified user with a given name.
- * R - GetNamedQueriesForUser (Scope: namedqueries) - Retrieves the stored queries for the specified user
- * D - DeleteNamedQueryForUser (Scope: namedqueries) - Deletes the query for the specified users
+ * C/U - **AddNamedQueryForUser** (Scope: namedqueries) - Adds or updates a query for the specified user with a given name.
+ * R - **GetNamedQueriesForUser** (Scope: namedqueries) - Retrieves the stored queries for the specified user
+ * D - **DeleteNamedQueryForUser** (Scope: namedqueries) - Deletes the query for the specified users
 
 
 There are others, but they are either deprecated or used internally; **DO NOT RELY ON THEM**.
