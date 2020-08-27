@@ -38,34 +38,55 @@ There is a a [web page](https://myflightbook.com/logbook/Playpen/oAuthClientTest
 
 The list of calls is described [here](http://myflightbook.com/logbook/public/webservice.asmx), and the detailed description (WSDL, or "Web Service Description Language") of supported calls is [here](http://myflightbook.com/logbook/public/webservice.asmx?wsdl); note that only the calls described below are supported (the remainder are deprecated and may disappear over time).
 
-If you are using oAuth, these are accessed via GET or POST using JSON encoded values to send/receive data; if using SOAP, this is all XML.
+If you are using oAuth, these are accessed via GET or POST using JSON encoded values to send/receive data; if using SOAP, this is all XML.  Also, if you are using oAuth, you can ignore the "szAuthToken" value in when calling the endpoint, since the oAuth token is passed as part of the HTTP post headers or as a parameter in the URL (as demonstrated above).
 
 Also, if you are using oAuth, each call requires an oAuth "scope" to be granted in order to use it. The SOAP API does not use scopes; as a result, all calls are available via SOAP.
 
-In the summary below, I denote each call by the common CRUD acronym role - Create, Read, Update, Deleete.
+In the summary below, I denote each call by the common CRUD acronym role - Create, Read, Update, Delete.
 
 ### Aircraft
- * C - **AddAircraftForUser** (Scope: addaircraft) – adds an aircraft to the user’s account
- * R - **AircraftForUser** – (Scope: readaircraft) returns a list of the aircraft that the user has in their account
- * R – **MakesAndModels** – (Scope: readaircraft) returns a list of the models of aircraft in the system (necessary in order to create an aircraft)
- * U - **UpdateMaintenanceForAircraftWithFlagsAndNotes** – (Scope: addaircraft) updates an aircraft (you can’t modify the aircraft per se from the app, you can only update maintenance, modify flags, or add/update notes.
- * D - **DeleteAircraftForUser** – (Scope: addaircraft) removes an aircraft from the user’s account
+| CRUD | Method | Scope | Description | Notes |
+|------|--------|-------|-------------|-------|
+| C  | **AddAircraftForUser** | addaircraft | Adds an aircraft to the user's account | You MUST pass in three parameters: (a) a tail number, (b) an instance ID (use 1 for a real aircraft), and (c) a model ID.  The Model ID MUST come from the results of a "MakesAndModels" call.  The response to this is a list of the user's aircraft (same as AircraftForUser). |
+| R | **AircraftForUser** | readaircraft | Returns a list of the aircraft that the user has in their account | |
+| R | **MakesAndModels** | readaircraft | returns a list of the models of aircraft in the system (necessary in order to create an aircraft) | |
+| U | **UpdateMaintenanceForAircraftWithFlagsAndNotes** | addaircraft | Updates an aircraft (you can’t modify the aircraft per se from the app, you can only update maintenance, modify flags, or add/update notes.) | |
+| D | **DeleteAircraftForUser** | addaircraft | removes an aircraft from the user’s account | Will fail if the aircraft is used in any flights |
+
+So, for example, a common flow here would be to call AircraftForUser to get the user's current aircraft.  This provides ID's that are valid to use when creating flights.  If the user needs to add a new aircraft, you'd call MakesAndModels to get an up-to-date list of the models in the system and then call AddAircraftForUser to add it to their aircraft list.
+
 ### Flights
- * C/U – **CommitFlightWithOptions** – (Scope: addflight) adds or updates a flight (the FlightID determines if it’s an add or update operation.  FlightID < 0 = new.)
- * R – **FlightsWithQueryAndOffset** –  (Scope: readflight) retrieves a specified number of flights, offset by a given offset.  E.g., “give me 30 flights starting at position 61”.  This lets you do things like infinite scroll
- * R – **FlightPathForFlight**, **FlightPathForFlightGPX** – (Scope: readflight) returns the path of the flight (if present)
- * R – **PropertiesForFlight** – (Scope: readflight) returns the additional flight properties associated with a flight (not present by default in **FlightsWithQueryAndOffset**)
- * R – **AvailablePropertyTypesForUser** – (Scope: readflight) returns the set of possible property types for this user; denotes which ones have been previously used by the user, and previous values for text values (e.g., student name) as well. 
- * D – **DeleteLogbookEntry** – (Scope: addflight) Deletes a flight
- * D – **DeletePropertiesForFlight** – (Scope: addflight)  doesn’t delete the flight, but removes one or more properties from it.
+| CRUD | Method | Scope | Description | Notes |
+|------|--------|-------|-------------|-------|
+| C/U | **CommitFlightWithOptions** | addflight | Adds or updates a flight | The FlightID determines if it’s an add or update operation.  FlightID < 0 = new.  This also has a parameter "po" that contains PostingOptions, but PostingOptions is no longer used; you can pass an empty object for this (i.e., JSON "{}") |
+| R | **FlightsWithQueryAndOffset** | readflight | Retrieves a specified number of flights, offset by a given offset.  | E.g., “give me 30 flights starting at position 61”.  This lets you do things like infinite scroll |
+| R | **FlightPathForFlight**, **FlightPathForFlightGPX** | readflight | Returns the path of the flight (if present) | |
+| R | **PropertiesForFlight** | readflight | Returns the additional flight properties associated with a flight | No longer necessary; FlightsWithQueryAndOffset now includes properties by default |
+| R | **AvailablePropertyTypesForUser** | readflight | Returns the set of possible property types for this user | Result denotes which ones have been previously used by the user, and previous values for text values (e.g., student name) as well. |
+| D | **DeleteLogbookEntry** | addflight | Deletes a flight | |
+| D | **DeletePropertiesForFlight** | addflight | Removes one or more properties from a flight (without deleting the flight itself). | |
+
 ### Currency
- * R – **GetCurrencyForUser** – (Scope: currency) Returns the user’s currency
+| CRUD | Method | Scope | Description | Notes |
+|------|--------|-------|-------------|-------|
+| R | **GetCurrencyForUser**| currency | Returns the user’s currency | |
+
 ### Totals
- * R –**TotalsForUserWithQuery** – (Scope: totals) returns totals for the user.  You can pass a query indicating which flights to include.
+| CRUD | Method | Scope | Description | Notes |
+|------|--------|-------|-------------|-------|
+| R | **TotalsForUserWithQuery** | totals | Returns totals for the user.  | You can pass a query indicating which flights to include. |
+
 ### Visited Airports
- * R – **VisitedAirports** - (Scope: visited) Returns a list of airports that the user has recorded in their flights.
+| CRUD | Method | Scope | Description | Notes |
+|------|--------|-------|-------------|-------|
+| R | **VisitedAirports** | visited | Returns a list of airports that the user has recorded in their flights. | |
+
 ### Images (flight or aircraft):
- * C – Not done through the web service; these are done at http://myflightbook.com/logbook/public/uploadpicture.aspx for flight images or UploadAirplanePicture.aspx for aircraft images.  These are POSTs to the respective page and must be secure.  They must include the following form parameters:
+Creating and reading images are not done through the web service.
+
+To create an image, post the image to http://myflightbook.com/logbook/public/uploadpicture.aspx for flight images or to http://myflightbook.com/logbook/public/uploadairplanepicture.aspx for aircraft images.  These are POSTs to the respective page and must be secure (https).  
+
+They must include the following form parameters:
     * "txtAuthToken" - the authtoken (oAuth or webservice) authorizing the upload
     * "imgPicture" - the bytes of the image.  MUST include the MIME content-type
     * "txtComment" - the comment for the image (optional)
@@ -73,14 +94,18 @@ In the summary below, I denote each call by the common CRUD acronym role - Creat
     * "idFlight" - the id of the flight (if a flight image); must be owned by the user authorized by the authtoken
     * "txtAircraft" - the id of the aircraft (if an aircraft image); must be in the list of aircraft for the user.
 
- * R – Not done through the web service; references to the images are include in the flights or aircraft themselves
- * U – **UpdateImageAnnotation** – (Scope: images) updates the comment for an image.
- * D – **DeleteImage** – (Scope: images) deletes an image for a flight or aircraft.
+To read an image, simply get its URL reference as returned in the flight or aircraft object.
+| CRUD | Method | Scope | Description | Notes |
+|------|--------|-------|-------------|-------|
+| U | **UpdateImageAnnotation** | images | Updates the comment for an image. | |
+| D | **DeleteImage** | images | Deletes an image for a flight or aircraft. | |
 
 ### Named Queries
- * C/U - **AddNamedQueryForUser** (Scope: namedqueries) - Adds or updates a query for the specified user with a given name.
- * R - **GetNamedQueriesForUser** (Scope: namedqueries) - Retrieves the stored queries for the specified user
- * D - **DeleteNamedQueryForUser** (Scope: namedqueries) - Deletes the query for the specified users
+| CRUD | Method | Scope | Description | Notes |
+|------|--------|-------|-------------|-------|
+| C/U | **AddNamedQueryForUser** | namedqueries) | Adds or updates a query for the specified user with a given name. | Add/update is determined by the name for the query; if a named query with the same name already exists, it is updated |
+| R | **GetNamedQueriesForUser** | namedqueries) | Retrieves the named queries for the specified user | |
+| D | **DeleteNamedQueryForUser** | namedqueries | Deletes the named query for the specified users | |
 
 
 There are others, but they are either deprecated or used internally; **DO NOT RELY ON THEM**.
