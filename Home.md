@@ -58,7 +58,7 @@ So, for example, a common flow here would be to call AircraftForUser to get the 
 ### Flights
 | CRUD | Method | Scope | Description | Notes |
 |------|--------|-------|-------------|-------|
-| C/U | **CommitFlightWithOptions** | addflight | Adds or updates a flight | The FlightID determines if it’s an add or update operation.  FlightID < 0 = new.  This also has a parameter "po" that contains PostingOptions, but PostingOptions is no longer used; you can pass an empty object for this (i.e., JSON "{}") |
+| C/U | **CommitFlightWithOptions** | addflight | Adds or updates a flight | The FlightID determines if it’s an add or update operation.  FlightID < 0 = new. <br />This also has a parameter "po" that contains PostingOptions, but PostingOptions is no longer used; you can pass an empty object for this (i.e., JSON "{}")<br />Any properties being uploaded should specify the id of the flight and the id of the property type; see [here](https://myflightbook.com/logbook/public/propertytable.aspx) for a list and description of available property types and into which field for a flight property you should store the value. |
 | R | **FlightsWithQueryAndOffset** | readflight | Retrieves a specified number of flights, offset by a given offset.  | E.g., “give me 30 flights starting at position 61”.  This lets you do things like infinite scroll |
 | R | **FlightPathForFlight**, **FlightPathForFlightGPX** | readflight | Returns the path of the flight (if present) | |
 | R | **PropertiesForFlight** | readflight | Returns the additional flight properties associated with a flight | No longer necessary; FlightsWithQueryAndOffset now includes properties by default |
