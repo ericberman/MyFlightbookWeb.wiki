@@ -38,6 +38,8 @@ There is a a [web page](https://myflightbook.com/logbook/Playpen/oAuthClientTest
 
 The list of calls is described [here](http://myflightbook.com/logbook/public/webservice.asmx), and the detailed description (WSDL, or "Web Service Description Language") of supported calls is [here](http://myflightbook.com/logbook/public/webservice.asmx?wsdl); note that only the calls described below are supported (the remainder are deprecated and may disappear over time).
 
+In particular, if you are using oAuth, do **NOT** call *AuthTokenForUser*, *AuthTokenForUserNew*, or *RefreshAuthToken*.  These are reserved for use by the mobile apps, which do not use oAuth, and the authtokens from these calls are not interchangeable with oAuth tokens.  If you cannot use oAuth, let me know and if appropriate we can grant access to these calls.
+
 If you are using oAuth, these are accessed via GET or POST using JSON encoded values to send/receive data; if using SOAP, this is all XML.  Also, if you are using oAuth, you can ignore the "szAuthToken" value in when calling the endpoint, since the oAuth token is passed as part of the HTTP post headers or as a parameter in the URL (as demonstrated above).
 
 Also, if you are using oAuth, each call requires an oAuth "scope" to be granted in order to use it. The SOAP API does not use scopes; as a result, all calls are available via SOAP.
