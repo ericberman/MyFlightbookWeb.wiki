@@ -36,7 +36,7 @@ There is a a [web page](https://myflightbook.com/logbook/Playpen/oAuthClientTest
 
 ## Available web service functions:
 
-The list of calls is described [here](http://myflightbook.com/logbook/public/webservice.asmx), and the detailed description (WSDL, or "Web Service Description Language") of supported calls is [here](http://myflightbook.com/logbook/public/webservice.asmx?wsdl); note that only the calls described below are supported (the remainder are deprecated and may disappear over time).
+The list of calls is described [here](http://myflightbook.com/logbook/public/webservice.asmx), and the detailed description (WSDL, or "Web Service Description Language") of supported calls is [here](http://myflightbook.com/logbook/public/webservice.asmx?wsdl). **Note: only the calls described below are supported; the remainder are deprecated and may disappear over time, or are used internally.**
 
 In particular, if you are using oAuth, do **NOT** call *AuthTokenForUser*, *AuthTokenForUserNew*, or *RefreshAuthToken*.  These are reserved for use by the mobile apps, which do not use oAuth, and the authtokens from these calls are not interchangeable with oAuth tokens.  If you cannot use oAuth, let me know and if appropriate we can grant access to these calls.
 
