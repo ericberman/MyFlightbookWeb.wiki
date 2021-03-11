@@ -67,6 +67,11 @@ So, for example, a common flow here would be to call AircraftForUser to get the 
 | R | **AvailablePropertyTypesForUser** | readflight | Returns the set of possible property types for this user | Result denotes which ones have been previously used by the user, and previous values for text values (e.g., student name) as well. |
 | D | **DeleteLogbookEntry** | addflight | Deletes a flight | |
 | D | **DeletePropertiesForFlight** | addflight | Removes one or more properties from a flight (without deleting the flight itself). | |
+| C | **CreatePendingFlight** | addflight | Creates a flight, adding it to the pending flight list (as opposed to your regular logbook) | Returns a list of the remaining pending flights for the user |
+| C/D | **CommitPendingFlight** | addflight | Commits a pending flight to the logbook, removing it from the list of pending flights | Returns a list of the remaining pending flights for the user |
+| R | **PendingFlightsForUser** | readflight | Retrieves the pending flights for the user. | |
+| U | **UpdatePendingFlight** | addflight | Updates a flight that is in the pending flight list, keying off of the "PendingID" | Returns a list of the remaining pending flights for the user |
+| D | **DeletePendingFlight** | addflight | Deletes a pending flight from the pending flight list, keying off of the "PendingID" | Returns a list of the remaining pending flights for the user |
 
 ### Currency
 | CRUD | Method | Scope | Description | Notes |
