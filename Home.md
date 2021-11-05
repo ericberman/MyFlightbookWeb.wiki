@@ -94,12 +94,12 @@ Creating and reading images are not done through the web service.
 To create an image, post the image to http://myflightbook.com/logbook/public/uploadpicture.aspx for flight images or to http://myflightbook.com/logbook/public/uploadairplanepicture.aspx for aircraft images.  These are POSTs to the respective page and must be secure (https).  
 
 They must include the following form parameters:
-    * "txtAuthToken" - the authtoken (oAuth or webservice) authorizing the upload
-    * "imgPicture" - the bytes of the image.  MUST include the MIME content-type
-    * "txtComment" - the comment for the image (optional)
-    * "txtLat"/"txtLon" - the latitude/longitude (flights only, optional, using US formatting)
-    * "idFlight" - the id of the flight (if a flight image); must be owned by the user authorized by the authtoken
-    * "txtAircraft" - the id of the aircraft (if an aircraft image); must be in the list of aircraft for the user.
+* "txtAuthToken" - the authtoken (oAuth or webservice) authorizing the upload
+* "imgPicture" - the bytes of the image.  MUST include the MIME content-type.  This should match what a website would upload with an input tag
+* "txtComment" - the comment for the image (optional)
+* "txtLat"/"txtLon" - the latitude/longitude (flights only, optional, using US formatting - e.g., decimal, period as decimal point, negative for west or south, positive for north or east))
+* "idFlight" - the id of the flight (if a flight image); must be owned by the user authorized by the authtoken
+* "txtAircraft" - the id of the aircraft (if an aircraft image); must be in the list of aircraft for the user.
 
 To read an image, simply get its URL reference as returned in the flight or aircraft object.
 | CRUD | Method | Scope | Description | Notes |
