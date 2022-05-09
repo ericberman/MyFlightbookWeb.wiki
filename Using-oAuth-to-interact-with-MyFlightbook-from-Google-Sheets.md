@@ -75,7 +75,7 @@ From the [developer page](https://myflightbook.com/logbook/public/Developer.aspx
 
 When you follow the “Try it!” link, MyFlightbook will ask you to confirm the permissions:
 
-![image](https://user-images.githubusercontent.com/16455286/167475634-cea73303-c2be-41e3-9e6a-1dea8a8b7d3a.png)
+![image](https://user-images.githubusercontent.com/16455286/167483646-9dadb3d1-7413-442b-960a-1fc8a6132126.png)
 
 Click Yes. It should show you the following prompt:
 
