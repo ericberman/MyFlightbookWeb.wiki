@@ -73,7 +73,7 @@ Now it’s all set up for you to connect MyFlightbook and Google Sheets.
 
 From the [developer page](https://myflightbook.com/logbook/public/Developer.aspx), there is a link labeled “Try it!” next to the specific callback URL on the developer page above.  You can copy it, or you can click it directly:
 
-![image](https://user-images.githubusercontent.com/16455286/167475373-052d0d30-d144-45f5-8a34-93e304527f68.png)
+![image](https://user-images.githubusercontent.com/16455286/167484926-522a2726-e1b1-4ab2-81b1-5c99f5f6398d.png)
 
 When you follow the “Try it!” link, MyFlightbook will ask you to confirm the permissions:
 
