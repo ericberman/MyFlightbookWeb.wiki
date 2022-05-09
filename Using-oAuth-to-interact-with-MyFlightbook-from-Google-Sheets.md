@@ -43,15 +43,11 @@ Select “Web app”. Name it anything you like, select “Execute as Me” and 
 
 Click “Deploy”, give it any authorizations it’s asking for, and then copy the App URL it gives you using the “Copy” button:
 
-<p align="center">
 ![image](https://user-images.githubusercontent.com/16455286/167474083-80a7113b-a347-4a80-91d5-c9f565306463.png)
-</p>
 
 Now go back to the sheet, and paste the URL into the “Callback URL” cell:
 
-<p align="center">
 ![image](https://user-images.githubusercontent.com/16455286/167474161-65f407d9-98a3-4b32-8774-a199aebf53e0.png)
-</p>
 
 # Define your app in MFB
 Go to the [developer page](https://myflightbook.com/logbook/public/Developer.aspx) in MyFlightbook to define your app. 
