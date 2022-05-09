@@ -54,9 +54,11 @@ Go to the [developer page](https://myflightbook.com/logbook/public/Developer.asp
 
 Choose a client ID and secret.  The ID must be unique amongst all MyFlightbook users, so it’s a good idea to include your name or the name of your app in the ID (the MyFlightbook page in the next step will tell you if you are reusing an ID that is not unique).  Do not use whitespace in your ID or secret. Enter your ID and secret in the green Client ID and Client Secret cells:
 
-![image](https://user-images.githubusercontent.com/16455286/167474854-4e398568-b518-45c6-83f9-8b2bb3da41c6.png)
+![image](https://user-images.githubusercontent.com/16455286/167484451-262e533f-7471-4c35-9eeb-35ac92e247ca.png)
 
-You will need the callback URL that you copied above.  Make sure the parameters match the green cells in the sheet, and give your client a name to your liking:
+Pick a descriptive name that will be displayed to end-users in the Client Name field.  
+
+Finally, you will need the callback URL that you copied above.  Make sure the parameters match the green cells in the sheet, and give your client a name to your liking:
 
 Select the types of calls you want to enable. For this demo, select at least the “Add/Modify flights”, “Retrieve Flights” and “Retrieve aircraft” options. You can just select them all.
 
