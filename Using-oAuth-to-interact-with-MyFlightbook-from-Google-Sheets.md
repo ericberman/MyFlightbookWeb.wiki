@@ -1,10 +1,10 @@
 This tutorial will show you how to link a simple Google Sheets/Google Script application to MyFlightBook.
 
-This is not a tutorial on Google Sheets and what you can do with it - it just provides the basics building blocks that will allow you to connect your app to MFB, maintain the access token, and read/write information to MFB.
+This is not a tutorial on Google Sheets and what you can do with it - it just provides the basics building blocks that will allow you to connect your app to MyFlightbook, maintain the access token, and read/write information to MyFlightbook.
 
-The tutorial is based on a simple application, centered around a single Google Sheets sheet. A few buttons on the sheet allow you to interact with MFB. There’s nothing preventing a developer from developing a full-fledged web app based on Google Scripts, with Google Sheets and MFB in the backend, but that’s beyond the scope of this document.
+The tutorial is based on a simple application, centered around a single Google Sheets sheet. A few buttons on the sheet allow you to interact with MyFlightbook. There’s nothing preventing a developer from developing a full-fledged web app based on Google Scripts, with Google Sheets and MyFlightbook in the backend, but that’s beyond the scope of this document.
 
-What you’ll need for this tutorial is an MFB account, of course, and a Google account. It can be a free gmail account or a Google Workspaces account, they both support Google Sheets and Google Script.
+What you’ll need for this tutorial is an MyFlightbook account, of course, and a Google account. It can be a free gmail account or a Google Workspaces account, they both support Google Sheets and Google Script.
 
 # Getting Started
 
@@ -49,10 +49,10 @@ Now go back to the sheet, and paste the URL into the “Callback URL” cell:
 
 ![image](https://user-images.githubusercontent.com/16455286/167474161-65f407d9-98a3-4b32-8774-a199aebf53e0.png)
 
-# Define your app in MFB
+# Define your app in MyFlightbook
 Go to the [developer page](https://myflightbook.com/logbook/public/Developer.aspx) in MyFlightbook to define your app. 
 
-Choose a client ID and secret.  The ID must be unique amongst all MyFlightbook users, so it’s a good idea to include your name or the name of your app in the ID (the MFB page in the next step will tell you if you are reusing an ID that is not unique).  Do not use whitespace in your ID or secret. Enter your ID and secret in the green Client ID and Client Secret cells:
+Choose a client ID and secret.  The ID must be unique amongst all MyFlightbook users, so it’s a good idea to include your name or the name of your app in the ID (the MyFlightbook page in the next step will tell you if you are reusing an ID that is not unique).  Do not use whitespace in your ID or secret. Enter your ID and secret in the green Client ID and Client Secret cells:
 
 ![image](https://user-images.githubusercontent.com/16455286/167474854-4e398568-b518-45c6-83f9-8b2bb3da41c6.png)
 
@@ -67,7 +67,7 @@ Go back to the Google Sheet and put the client ID and secret you defined above i
 
 ![image](https://user-images.githubusercontent.com/16455286/167475141-2ceb5181-98d8-4034-90fd-f5b0b4b86691.png)
 
-Now it’s all set up for you to connect MFB and Google Sheets. 
+Now it’s all set up for you to connect MyFlightbook and Google Sheets. 
 
 From the [developer page](https://myflightbook.com/logbook/public/Developer.aspx), there is a link labeled “Try it!” next to the specific callback URL on the developer page above.  You can copy it, or you can click it directly:
 
@@ -81,15 +81,15 @@ Click Yes. It should show you the following prompt:
 
 ![image](https://user-images.githubusercontent.com/16455286/167475670-b6263b91-c625-41e9-bc63-2dd095e36b24.png)
 
-For more advanced applications - for example, if you want to generate a link for different users to authenticate, you can also pass on some state, which will flow through from MFB to the callback function. Just add state=XXX to the link and then parse it in the doGet function in Google Scripts.
+For more advanced applications - for example, if you want to generate a link for different users to authenticate, you can also pass on some state, which will flow through from MyFlightbook to the callback function. Just add state=XXX to the link and then parse it in the doGet function in Google Scripts.
 
 Go back to the spreadsheet - make sure the blue cells are populated with the access token and refresh token:
 
-![image](https://user-images.githubusercontent.com/16455286/167475705-4a49afad-05ef-4f4a-ad45-743e3424d939.png)
+![image](https://user-images.githubusercontent.com/16455286/167483041-2fafa7f5-6615-4c20-bdf9-7de8c6a9edce.png)
 
 You are now ready to go!
 
-The “Refresh Token” button will refresh the tokens if more than two weeks passed since the last refresh. If you just created the tokens, you don’t need to use this button, at least yet.
+The “Refresh Token” button will refresh the tokens. If you just created the tokens, you don’t need to use this button, at least yet; the box next to the expiration date should show "Expired" if a refresh is necessary.
 
 Trying it Out
 Now you can try it - enter some information in the light green cells, and hit the button to upload:
