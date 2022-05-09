@@ -34,6 +34,8 @@ The URL for the actual calls is `https://myflightbook.com/logbook/public/OAuth/o
 
 There is a a [web page](https://myflightbook.com/logbook/Playpen/oAuthClientTest.aspx) on the site that goes through all of the above to verify the oAuth process and includes user interface to make many of the calls described below.
 
+There is also a sample that demonstrates how you can use [oAuth to integrate into Google Sheets](https://github.com/ericberman/MyFlightbookWeb/wiki/oAuth-sample:-Using-oAuth-to-interact-with-MyFlightbook-from-Google-Sheets).
+
 ## Available web service functions:
 
 The list of calls is described [here](http://myflightbook.com/logbook/public/webservice.asmx), and the detailed description (WSDL, or "Web Service Description Language") of supported calls is [here](http://myflightbook.com/logbook/public/webservice.asmx?wsdl). **Note: only the calls described below are supported; the remainder are deprecated and may disappear over time, or are used internally.**
