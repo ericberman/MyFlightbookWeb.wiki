@@ -58,7 +58,7 @@ Choose a client ID and secret.  The ID must be unique amongst all MyFlightbook u
 
 Pick a descriptive name that will be displayed to end-users in the Client Name field.  
 
-Finally, you will need the callback URL that you copied above.  Make sure the parameters match the green cells in the sheet, and give your client a name to your liking:
+Finally, you will need the callback URL that you copied above.  
 
 Select the types of calls you want to enable. For this demo, select at least the “Add/Modify flights”, “Retrieve Flights” and “Retrieve aircraft” options. You can just select them all.
 
