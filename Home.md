@@ -118,3 +118,102 @@ To read an image, simply get its URL reference as returned in the flight or airc
 
 
 There are others, but they are either deprecated or used internally; **DO NOT RELY ON THEM**.
+
+# Key data objects for the webservice
+Below are descriptions for some key objects that get passed back and forth using the web service.  
+
+You may often find additional data present, which should be easy to reverse engineer, but you may want to double check with us using the [Contact Us](https://myflightbook.com/logbook/Public/ContactMe.aspx) link to make sure that it will be supported into the future.
+
+## Flight
+A flight has a set of core fields, described here, that are common across all flights.  It also has a "CustomProperties" field which lists a set of additional attributes that can vary from flight to flight and from user to user.
+
+The core fields:
+ * **FlightID** The unique identifier in the database for this flight.  For new flights, this should be -1.
+ * **Date** The date (local) of the flight
+ * **Route** The route (departure, arrival, and any en-route airports or navaids) for the flight
+ * **Comment** Any remarks (comments) made by the pilot
+ * **AircraftID** Integer representing the unique identifier for this specific airframe
+ * **TailNumDisplay** A human-readable representation of the aircraft used for the flight.  Read-only.
+ * **ModelDisplay** A human-readable representation of the model of aircraft used for the flight.  Read-only.
+ * **CatClassDisplay** A human-readable representation of the category/class of the aircraft used for the flight.  Read-only.
+ * **Landings** Total number of landings on the flight
+ * **NightLandings** Subset of landings that were full-stop night landings
+ * **FullStopLandings** Subset of landings that were full-stop landings (day)
+ * **Approaches** Number of approaches performed on the flight
+ * **fHoldingProcedures** Indicates that holding procedures were performed on the flight
+ * **PrecisionApproaches/NonPrecissionApproaches** DEPRECATED; DO NOT USE
+ * **CrossCountry** Cross-country time logged for the flight
+ * **Nighttime** Night flight time logged for the flight
+ * **IMC** Time spent in actual instrument conditions on the flight
+ * **SimulatedIFR** Time spent in simulated instrument conditions on the flight
+ * **GroundSim** Time spent in a training device/sim
+ * **Dual** Time spent receiving instruction
+ * **CFI** Time spent giving instruction
+ * **SIC** Second-in-command time recorded on the flight
+ * **PIC** Pilot-in-command time recorded on the flight
+ * **TotalFlightTime** The loggable duration of the flight
+ * **fIsPublic** True if the pilot has indicated that details of this flight can be shared with unauthenticated users
+ * **FlightStart/FlightEnd** The UTC date+time of the start/end of flight (i.e., first wheels-up to last wheels-down)
+ * **EngineStart/EngineEnd** The UTC date+time of engine start and engine stop
+ * **HobbsStart/HobbsEnd** The starting/ending hobbs values.
+ * **FlightImages** An array of MFBImageInfo image descriptors for the flight
+ * **SendFlightLink** A URL to send the flight to someone else for entry into their logbook
+ * **SocialMediaLink** A URL to share to a social-media website like Facebook or Twitter
+ * **CFISignatureState** None for no signature, Valid for a valid signature, Invalid for an invalid signature.
+ * **CFISignatureDate/CFICertificate/CFIExpiration/CFIEmail/CFIName** If the flight is signed, contains the date of the signature, the CFI's certificate, the CFI's certificate expiration, the CFI's email, and the CFI's name (respectively)
+ * **HasDigitizedSignature** If true, then the signature is a scribble.  Can be viewed by going to myflightbook.com/logbook/public/ViewSig.aspx?id={id of flight}
+ * **CustomProperties** The set of properties for the flight.  Each property is described by a flightproperty object (described below)
+
+## FlightProperties
+(TODO)
+
+## CustomPropertyType
+(TODO)
+
+## Aircraft
+ * **TailNumber** The aircraft's tail number (i.e., a human-readable identifier)
+ * **AircraftID** Integer representing the unique identifier for this specific airframe.  While the user interacts with the tail number, all data interactions are based on the AircraftID
+ * **ModelID** Integer representing the unique identifier for the aircraft's model.  When adding an aircraft to the user's account, this must be populated with the aircraft 
+ * **ModelDescription** Read-only user-readable description of the aircraft's model.  E.g., "C-172 F"
+ * **ModelCommonName** Read-only user-readable description of the model, including manufacturer.  E.g., "Cessna Skywagon"
+ * **HideFromSelection** If true, indicates that this aircraft should generally be culled from view to reduce clutter.
+ * **Version** The version of the aircraft.  Each edit increments the version.
+ * **InstanceTypeID** Indicates whether the aircraft is a real aircraft, uncertified sim (e.g., Microsoft Flight Simulator), FTD, Full Flight SIM (FFS), or ATD.  These have the values 1, 2, 3, 4, and 5, respectively
+ * **AircraftImages** An array of MFBImageInfo image descriptors for the aircraft
+ * **DefaultImage** The value of the ThumbnailFile in the MFBImageInfo that is the preferred image for the aircraft, if any
+ * **PublicNotes** Public notes for the aircraft - visible to all pilots with that aircraft in their account
+ * **PrivateNotes** Private notes for the aircraft, visible only to this pilot.
+ * **LastVOR, LastAltimeter, LastTransponder, LastELT, LastStatic, LastAnnual** Dates representing the most recent of the named inspection.
+ * **Last100, LastOilChange, LastNewEngine** Decimal values representing a unitless (could be Hobbs or Tach or other measure) value for the most recent of 100 hour inspection, oil change, or new engine (respectively)
+
+## Images ("MFBImageInfo")
+ * **WidthThumbnail** The width for the image, if it's a thumbnail
+ * **HeightThumbnail** The height of the image, if it's a thumbnail
+ * **ImageType** Can be JPEG, PDF, S3PDF, or S3VideoMP4.  A PDF file is a PDF file stored on the MyFlightbook server, an S3PDF is on Amazon S3, and a video file is always on S3
+ * **Comment** Any remark for the image
+ * **URLThumbnail** A relative URL for the thumbnail of the image.  For a video, this is a still
+ * **URLFullImage** A relative URL for the full-sized image
+ * **ThumbnailFile** The (naked) filename of the file.
+
+## Models
+ * **ModelID** The unique identifier for the model
+ * **Description** A human-readable description of the model (e.g., "Cessna (C-172 S "Skyhawk SP")")
+
+## Currency
+ * **Attribute** The name of the currency.  E.g., "ASEL - Passengers"
+ * **Status** One of NotCurrent, GettingClose, OK, or NoDate.  NotCurrent means this item is...not current.  GettingClose and OK both indicate that the item is current, but GettingClose means that the date of expiration is...getting close.  NoDate is for currencies where it is not possible to determine the status.
+ * **Value** The human-readable status of the currency.  E.g., "Expired - 4/22/2017"
+ * **Discrepancy** A human-readable description of what needs to be done to regain currency, or other potential qualifying information
+ * **Query** The query, if any, that will find the flights that may have contributed to this currency
+ * **AssociatedResourceID** - do not use
+ * **CurrencyGroup** - Indicates the section of currency.  This can grow over time, and is currently one of: FlightExperience for regulatory currencies that are based on the pilot's flying, FlightReview for flight reviews, Aircraft for things like maintenance, Deadline and AircraftDeadline for user-defined deadlines, CustomCurrency for user-defined currencies, Certificates for currencies related to certificates, and Medical for currencies related to medical expiration.
+
+## Totals
+ * **Description** The human-readable name for what is being totaled
+ * **SubDescription** Human-readable additional information.  For example, with category/class totals, this shows the number of landings in that category/class
+ * **Value** - the value of the total
+ * **NumericType** One of: Integer, Decimal, Time, and Currency.  All of these are, of course, numbers, but this helps with formatting.  If the value is "2.0", then if it's Integer it should be displayed as "2", Decimal should be "2.0" (or "2.00" or "2,0", etc., as per the user's locale and preferences), Time should be either the same as decimal or else "2:00", and Currency would be displayed as "$2.00" (or otherwise as appropriate for the user's locale and preferences)
+ * **Group, GroupName** For grouped totals, this gives the name ("Group") and the human-readable name ("GroupName") of the group.
+
+## Queries ("FlightQuery")
+ToDo
