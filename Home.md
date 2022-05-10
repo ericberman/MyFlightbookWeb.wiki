@@ -165,10 +165,20 @@ The core fields:
  * **CustomProperties** The set of properties for the flight.  Each property is described by a flightproperty object (described below)
 
 ## FlightProperties
-(TODO)
+ * **PropID** A unique ID for this property
+ * **FlightID** The ID for the flight to which this property is attached
+ * **PropIDType** The id of the property type ("CustomPropertytype", see below) for this property
+ * **IntValue/BoolValue/DecValue/DateValue/TextValue** Contains the value for the property.  For which one to use, see the specific custompropertytype (below) 
 
 ## CustomPropertyType
-(TODO)
+ * **PropTypeID** Integer representing the unique id of the property.
+ * **Title** The display title for the property
+ * **Type** One of: cfpInteger, cfpDecimal, cfpBoolean, cfpDate, cfpDateTime, cfpString, or cfpCurrency, indicating that the value is an integer, a decimal, date, date + time, string, or currency (monetary value), respectively.
+ * **SortKey** The key for sorting.  For example, "Block In" sorts before "Block Out", but you generally want Block Out to sort first because it's chronologically first
+ * **IsFavorite** If true, this property has been previously used in other flights by this user, so should be made more prominent
+ * **FormatString** When paired with a value from a flight property, indicates how it should be displayed.  Put the value where this includes "{0}" field, if present
+ * **Flags** A set of bit flags for the property.  Best to ignore, but a few bits are useful: 0x00200000 indicates that a decimal is not a time (e.g., "Oil Added" is always decimal, never hours:minutes, 0x02000000 indicates that autocomplete is inappropriate, and 0x04000000 indicates that the value should be all caps
+ * **PreviousValues** For text fields, contains a list of previously used values (useful for autocorrect)
 
 ## Aircraft
  * **TailNumber** The aircraft's tail number (i.e., a human-readable identifier)
@@ -216,4 +226,38 @@ The core fields:
  * **Group, GroupName** For grouped totals, this gives the name ("Group") and the human-readable name ("GroupName") of the group.
 
 ## Queries ("FlightQuery")
-ToDo
+This may be the most complicated object to pass back and forth, but is a powerful way to express a query for a subset of flights
+ * **DateRange** Dates for matching flights.  Can be one of AllTime, YTD, Tailing6Months, Trailing12Months, ThisMonth, PrevMonth, PrevYear, Trailing30, Trailing90, or Custom
+ * **DateMin/DateMax** For custom date ranges, specifies the start/end date of the query
+ * **Distance** Can be one of AllFlights, LocalOnly, NonLocalOnly.  "Local" flights are ones where the route is either "ABC" or "ABC-ABC"
+ * **CatClasses** A set of category/class objects representing the category/classes for flights that are requested
+ * **PropertyTypes** A set of property types that matching flights must contain
+ * **IsPublic** Matches flights that have been publicly shared
+ * **HasLandings** Matches flights that have landings
+ * **HasNightLandings** Matches flights that have full-stop night landings
+ * **HasFullStopLandings** Matches flights that have full-stop day landings
+ * **Hasapproaches** Matches flights with instrument approaches
+ * **HasHolds** Matches flights where holding procedures were performed
+ * **HasXC** Matches flights where cross-country time was recorded
+ * **HasIMC** Matches flights where actual IMC time was recorded
+ * **HasSimIMCTime** Matches flights where simulated-IMC time was recorded
+ * **HasGroundSim** Matches flights where ground-simulator time was recorded
+ * **HasAnyInstrument** Matches flights where EITHER actual OR simulated IMC was recorded
+ * **HasNight** Matches flights where night flight was recorded
+ * **HasDual** Matches flights where dual instruction was received
+ * **Has CFI** Matches flights where dual instruction was given
+ * **HasSIC/HasPIC** Matches flights where Second-in-command (Pilot-in-command) time (respectively was recorded
+ * **HasTotalTime** Matches flights where total flight time was recorded
+ * **IsSigned** Matches flights that have been signed
+ * **Generaltext** Matches flights that contain specific text.  See [Tips for searching](https://myflightbook.com/logbook/Public/FAQ.aspx?q=63#63)
+ * **AircraftList** Matches flights in the specified set of aircraft (see aircraft object)
+ * **MakeList** NOT SUPPORTED
+ * **ModelName** Specifies a text search for the model of aircraft used in a flight
+ * **TypeNames** Matches flights for which the aircraft models require one of the specified type ratings to fly
+ * **IsComplex/HasFlaps/IsHighPerformance/IsConstantSpeedProp/Isretract/IsTechnicallyAdvanced/IsGlass/IsTailwheel/IsMultiEnginHeli/IsTurbine/IsMotorGlider** matches flights in aircraft that are complex, have flaps, are high-performance, have a constant-speed propeller, are retractable gear, are technically advanced airplanes, are glass, are tailwheel, are multi-engine helicopters (respectively), are turbines or jets, or are a motorglider
+ * **EngineType** One of AllEngines, Piston, Jet, Turboprop, AnyTurbine, or Electric, indicating the type of engine for matching flights
+ * **HasTelemetry** Matches flights with telemetry attached
+ * **HasImages** Matches flights that contain telemetry
+ * **AircraftInstanceTypes** The types of aircraft (real aircraft, ATD, FTD, etc.) for matching flights
+ * **QueryName** (Named queries only) The name for this query
+
