@@ -28,13 +28,34 @@ The flow for oAuth is described below when MyFlightbook is the oAuth server.  Yo
 9. The access token may be time limited (depends on the oAuth server), in which case steps 1-8 need to be periodically repeated. 
 10. You can now hit the functional endpoints on MyFlightbook, passing the access token from step 8.  Some can be GET, most would need to be POST; you’d JSON-encode the relevant parameters and the results come back in JSON format.
 
+###Making a Call
+Note that all calls MUST be over https.  Calls using http will be rejected.
+
 The URL for the actual calls is `https://myflightbook.com/logbook/public/OAuth/oAuthToken.aspx/{methodname}?access_token={token}&...`, where "methodname" is the method being called (below) and {token} is the URL-encoded access token returned in step 8 above.  I currently also support "json=1" as an additional URL parameter if you want the results in [JSON](https://en.wikipedia.org/wiki/JSON) format; otherwise, you will get XML. If you request JSON and also provide a "callback=..." parameter with a non-empty name, then I will return [JSONP](https://en.wikipedia.org/wiki/JSONP).  You can POST or GET, but due to URL length limitations, Posting is generally preferred.
+
+A POST call is a bit more complicated.  The key components are that you need to post a form using standard http forms, and you need to pass the access_token; the access token can be in the URL, or in an "Authorization Bearer=" header.
+
+E.g., here is how you might do a query for totals of flights that contain the text "Angel Flight".  Note that the flight query parameter ("fq") is passed containing a JSON-ified version of a flight query.  In this example, the access token is passed in the url:
+
+ 
+`POST https://myflightbook.com/logbook/OAuth/oAuthToken.aspx/totals?access_token=...`  
+`...`  
+`Content-Type: multipart/form-data; boundary=---------------------------41184676334`  
+  
+`-----------------------------41184676334`  
+`Content-Disposition: form-data; name="fq"`  
+`Content-Type: text/json`  
+  
+`{GeneralText:"Angel Flight"}`  
+`-----------------------------41184676334--`  
 
 **Note**: JSON results sometimes include more data than XML due to the way the Newtonsoft engine serializes objects.  However, if the field is NOT present in the [WSDL](https://myflightbook.com/logbook/public/webservice.asmx?wsdl), then it is NOT supported and may disappear at any time.
 
 There is a a [web page](https://myflightbook.com/logbook/Playpen/oAuthClientTest.aspx) on the site that goes through all of the above to verify the oAuth process and includes user interface to make many of the calls described below.
 
 There is also a sample that demonstrates how you can use [oAuth to integrate into Google Sheets](https://github.com/ericberman/MyFlightbookWeb/wiki/oAuth-sample:-Using-oAuth-to-interact-with-MyFlightbook-from-Google-Sheets).
+
+You may also find [this tutorial](https://www.youtube.com/watch?v=q8fIDXWP9TU) helpful.
 
 ## Available web service functions:
 
